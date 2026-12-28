@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- 3D Graph Viewer. MIT license, see LICENSE. Loads nothing from the internet and sends nothing anywhere. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Graph Viewer</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{ --bg:#07090d; --ink:#e8edf5; --dim:#93a1b5; --line:#1b2430; --accent:#38e1c4; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden}
+  #graph{position:fixed;inset:0}
+  .panel{position:fixed;background:rgba(9,13,19,.86);border:1px solid var(--line);border-radius:10px;padding:12px 14px;z-index:10}
+  #hud{top:14px;left:14px;min-width:220px}
+  #hud h1{margin:0 0 8px;font-size:13px;color:var(--accent);overflow-wrap:anywhere}
+  .row{display:flex;justify-content:space-between;gap:16px;color:var(--dim)} .row b{color:var(--ink)}
+  #hud button,#hud input{width:100%;margin-top:8px;padding:7px 9px;border-radius:6px;border:1px solid var(--line);background:#101722;color:var(--ink);font:inherit;text-align:left}
+  #hud button{cursor:pointer} #hud button:hover{border-color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  #legend{bottom:14px;left:14px;max-width:270px;max-height:38vh;overflow:auto}
+  .t{color:var(--dim);font-size:12px;margin:0 0 6px} .t + div + .t{margin-top:10px}
+  .k{display:flex;align-items:center;gap:8px;margin:3px 0;overflow-wrap:anywhere} .sw{width:11px;height:11px;border-radius:3px;flex:none}
+  #detail{top:14px;right:14px;max-width:min(320px,calc(100vw - 28px))}
+  #detail .n{color:var(--accent);font-weight:700;overflow-wrap:anywhere;margin-bottom:6px} #detail .row{font-size:12px} #detail .row span:last-child{color:var(--ink);overflow-wrap:anywhere;text-align:right}
+  #msg{top:50%;left:50%;transform:translate(-50%,-50%);max-width:90vw;border-color:#5a2230;color:#ff9fb0}
+  body.over::after{content:"Drop your graph file";position:fixed;inset:14px;z-index:20;display:grid;place-items:center;font-size:22px;border:2px dashed var(--accent);border-radius:14px;background:rgba(7,9,13,.8)}
+  [hidden]{display:none!important}
+  @media(max-width:640px){#legend{display:none}#detail{top:auto;bottom:14px;left:14px;right:14px;max-width:none}#hud{min-width:0;max-width:calc(100vw - 28px)}}
+</style>
+</head>
+<body>
+<div id="graph"></div>
+<div class="panel" id="hud">
+  <h1 id="name">Demo graph, all made up</h1>
+  <div class="row"><span>Nodes</span><b id="s-nodes">0</b></div>
+  <div class="row"><span>Links</span><b id="s-links">0</b></div>
+  <div class="row" id="ageRow" hidden><span>File saved</span><b id="s-age"></b></div>
+  <input id="find" type="search" placeholder="Find a node, then Enter" aria-label="Find a node">
+  <button id="open" type="button">Open a graph file</button>
+  <button id="spin" type="button" aria-pressed="true">Stop turning</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+</div>
+<div class="panel" id="legend"><div class="t" id="groupT">Groups</div><div id="groups"></div><div class="t" id="relT">Links</div><div id="rels"></div></div>
+<div class="panel" id="detail" hidden><div class="n" id="d-label"></div><div id="d-rows"></div></div>
+<div class="panel" id="msg" role="alert" hidden></div>
+
+<script src="vendor/3d-force-graph.min.js"></script>
+<script src="demo-graph.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
